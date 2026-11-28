@@ -1,0 +1,9 @@
+[submodule "core-macos"]
+	path = core-macos
+	url = git@github.com:amqhi/cloud-core-macos.git
+[submodule "core"]
+	path = core
+	url = git@github.com:amqhi/cloud-core-linux.git
+[submodule "core-windows"]
+	path = core-windows
+	url = git@github.com:amqhi/cloud-core-windows.git
