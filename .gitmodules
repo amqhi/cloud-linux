@@ -7,3 +7,6 @@
 [submodule "core-windows"]
 	path = core-windows
 	url = git@github.com:amqhi/cloud-core-windows.git
+[submodule "shared-ui"]
+	path = shared-ui
+	url = git@github.com:amqhi/shared-ui-linux.git
