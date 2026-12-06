@@ -34,7 +34,7 @@ int main(int argc, char *argv[])
     auto core = std::make_unique<Core>(
     app_support_path.toStdString(),
     std::make_unique<QtNetworkProvider>(),
-    std::make_unique<Win32SecureStorageProvider>(),
+    std::make_unique<Win32SecureStorageProvider>(app_support_path.toStdString()),
     std::make_unique<QmlNotifier>(),
     std::make_unique<Win32PlatformUtils>());
     core->initialize();
