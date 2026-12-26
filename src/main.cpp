@@ -3,9 +3,9 @@
 #include <QStandardPaths>
 
 #include "core.h"
-#include "QmlCore.h"
+#include "qml_core.h"
 #include "platform.h"
-#include "QmlNotifier.h"
+#include "qml_notifier.h"
 #include "qt_network_provider.h"
 
 #if PLATFORM_WINDOWS
