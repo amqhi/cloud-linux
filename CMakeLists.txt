@@ -91,7 +91,7 @@ set_source_files_properties(qml/Icons.qml PROPERTIES
 )
 
 qt_add_qml_module(appCloud
-        URI cloud
+        URI Cloud
         SOURCES
 
         QML_FILES
@@ -136,7 +136,7 @@ qt_add_translations(appCloud
         SOURCE_TARGETS appCloud shared_ui
         TS_FILE_BASE qml
         TS_FILE_DIR i18n
-        RESOURCE_PREFIX "/qt/qml/cloud/i18n"
+        RESOURCE_PREFIX "/qt/qml/Cloud/i18n"
 )
 
 if(APPLE)
@@ -150,7 +150,7 @@ if(APPLE)
 endif ()
 
 install(TARGETS appCloud
-        BUNDLE DESTINATION .
+        BUNDLE DESTINATION Cloud
         LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
 )

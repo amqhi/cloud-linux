@@ -84,7 +84,7 @@ int main(int argc, char *argv[])
             //     model->reload();
         },
         Qt::QueuedConnection);
-    engine.loadFromModule("cloud", "Main");
+    engine.loadFromModule("Cloud", "Main");
 
     const int code = QGuiApplication::exec();
     // shutdown_core();
