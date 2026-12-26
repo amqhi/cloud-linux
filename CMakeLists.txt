@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.16)
 
-project(cloud VERSION 0.1 LANGUAGES C CXX)
+project(Cloud VERSION 0.1 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 20)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
@@ -72,14 +72,14 @@ endif()
 
 #    리눅스 코어에서는 shared-core 의 변수를 비롯한 소스와 인클루드 디렉토리가 전부 CLOUD_SOURCES 와 CLOUD_INCLUDE_DIRS 에 합쳐져있음
 #    Qt 전용 소스와 인클루드 디렉토리는 CLOUD_QT_SOURCES 와 CLOUD_QT_INCLUDE_DIRS 에 합쳐져있음
-qt_add_executable(appcloud
+qt_add_executable(appCloud
         src/main.cpp
         ${CLOUD_SOURCES}
         ${CLOUD_QT_SOURCES}
         ${CLOUD_QML_BINDING_SOURCES}
 )
 
-target_include_directories(appcloud PRIVATE
+target_include_directories(appCloud PRIVATE
         ${CMAKE_CURRENT_LIST_DIR}/src
         ${CLOUD_INCLUDE_DIRS}
         ${CLOUD_QT_INCLUDE_DIRS}
@@ -90,7 +90,7 @@ set_source_files_properties(qml/Icons.qml PROPERTIES
         QT_QML_SINGLETON_TYPE TRUE
 )
 
-qt_add_qml_module(appcloud
+qt_add_qml_module(appCloud
         URI cloud
         SOURCES
 
@@ -114,8 +114,8 @@ qt_add_qml_module(appcloud
 # Qt for iOS sets MACOSX_BUNDLE_GUI_IDENTIFIER automatically since Qt 6.1.
 # If you are developing for iOS or macOS you should consider setting an
 # explicit, fixed bundle identifier manually though.
-set_target_properties(appcloud PROPERTIES
-        #    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appcloud
+set_target_properties(appCloud PROPERTIES
+        #    MACOSX_BUNDLE_GUI_IDENTIFIER com.example.appCloud
         MACOSX_BUNDLE_BUNDLE_VERSION ${PROJECT_VERSION}
         MACOSX_BUNDLE_SHORT_VERSION_STRING ${PROJECT_VERSION_MAJOR}.${PROJECT_VERSION_MINOR}
         MACOSX_BUNDLE TRUE
@@ -125,22 +125,22 @@ set_target_properties(appcloud PROPERTIES
 # core/sources.cmake 에 있음
 find_cloud_qt_dependencies()
 
-target_link_libraries(appcloud
+target_link_libraries(appCloud
         PRIVATE Qt6::Quick Qt6::QuickShapes Qt6::Network shared_ui ${CLOUD_QT_DEPS}
 )
 
 # QQmlApplicationEngine은 메인 QML 모듈 옆 i18n/ 에서 qml_<로케일>.qm 만 읽는다.
 # 카탈로그 이름은 qml 이어야 하고, 리소스 경로는 /qt/qml/<URI>/i18n 이다.
 # 문자열을 고친 뒤에는 cmake --build <build> --target update_translations 로 .ts 를 갱신한다.
-qt_add_translations(appcloud
-        SOURCE_TARGETS appcloud shared_ui
+qt_add_translations(appCloud
+        SOURCE_TARGETS appCloud shared_ui
         TS_FILE_BASE qml
         TS_FILE_DIR i18n
         RESOURCE_PREFIX "/qt/qml/cloud/i18n"
 )
 
 if(APPLE)
-    target_link_libraries(appcloud PRIVATE
+    target_link_libraries(appCloud PRIVATE
             "-framework AppKit"
             "-framework CoreFoundation"
             "-framework Security"
@@ -149,7 +149,7 @@ if(APPLE)
     )
 endif ()
 
-install(TARGETS appcloud
+install(TARGETS appCloud
         BUNDLE DESTINATION .
         LIBRARY DESTINATION ${CMAKE_INSTALL_LIBDIR}
         RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}
